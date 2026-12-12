@@ -25,7 +25,9 @@
     "main": [
       "net.penumbra.api.PenumbraApi"
     ],
-    "client": []
+    "client": [
+      "net.penumbra.api.impl.client.attachment.AttachmentDebugScreenEntries"
+    ]
   },
   "mixins": [
     "penumbra-api.mixins.json",

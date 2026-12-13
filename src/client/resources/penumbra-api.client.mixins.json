@@ -9,6 +9,7 @@
         "music.MinecraftMixin",
         "music.MusicManagerMixin",
         "sound.AbstractSoundInstanceMixin",
+        "tooltip.ItemAttributeModifiersMixin",
         "tooltip.ItemStackMixin"
     ],
     "injectors": {

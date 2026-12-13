@@ -3,6 +3,7 @@
     "package": "net.penumbra.api.mixin.client",
     "compatibilityLevel": "JAVA_25",
     "client": [
+        "light.EntityRendererMixin",
         "sound.AbstractSoundInstanceMixin"
     ],
     "injectors": {

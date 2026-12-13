@@ -2,7 +2,9 @@
     "required": true,
     "package": "net.penumbra.api.mixin.client",
     "compatibilityLevel": "JAVA_25",
-    "client": [],
+    "client": [
+        "sound.AbstractSoundInstanceMixin"
+    ],
     "injectors": {
         "defaultRequire": 1
     },

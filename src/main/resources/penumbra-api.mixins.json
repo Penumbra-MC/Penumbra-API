@@ -2,7 +2,11 @@
     "required": true,
     "package": "net.penumbra.api.mixin",
     "compatibilityLevel": "JAVA_25",
-    "mixins": [],
+    "mixins": [
+        "sound.AbstractHorseMixin",
+        "sound.BlockBehaviourAccessor",
+        "sound.BlockBehaviourMixin"
+    ],
     "injectors": {
         "defaultRequire": 1
     },

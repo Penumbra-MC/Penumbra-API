@@ -3,6 +3,8 @@
     "package": "net.penumbra.api.mixin.client",
     "compatibilityLevel": "JAVA_25",
     "client": [
+        "hud.ClientPacketListenerMixin",
+        "hud.GuiMixin",
         "light.EntityRendererMixin",
         "sound.AbstractSoundInstanceMixin"
     ],

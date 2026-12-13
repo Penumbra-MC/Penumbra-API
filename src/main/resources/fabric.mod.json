@@ -26,7 +26,8 @@
       "net.penumbra.api.PenumbraApi"
     ],
     "client": [
-      "net.penumbra.api.impl.client.attachment.AttachmentDebugScreenEntries"
+      "net.penumbra.api.impl.client.attachment.AttachmentDebugScreenEntries",
+      "net.penumbra.api.impl.client.hud.TickingHudElementsImpl"
     ]
   },
   "mixins": [

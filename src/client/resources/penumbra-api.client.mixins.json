@@ -8,7 +8,8 @@
         "light.EntityRendererMixin",
         "music.MinecraftMixin",
         "music.MusicManagerMixin",
-        "sound.AbstractSoundInstanceMixin"
+        "sound.AbstractSoundInstanceMixin",
+        "tooltip.ItemStackMixin"
     ],
     "injectors": {
         "defaultRequire": 1

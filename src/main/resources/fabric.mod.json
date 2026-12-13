@@ -30,7 +30,8 @@
     "client": [
       "net.penumbra.api.impl.client.attachment.AttachmentDebugScreenEntries",
       "net.penumbra.api.impl.client.hud.TickingHudElementsImpl",
-      "net.penumbra.api.impl.client.music.ClientsideStructureMusicManager"
+      "net.penumbra.api.impl.client.music.ClientsideStructureMusicManager",
+      "net.penumbra.api.impl.client.tooltip.TooltipImagesImpl"
     ]
   },
   "mixins": [

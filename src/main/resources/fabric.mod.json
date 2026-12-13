@@ -23,7 +23,8 @@
   "environment": "*",
   "entrypoints": {
     "main": [
-      "net.penumbra.api.PenumbraApi"
+      "net.penumbra.api.PenumbraApi",
+      "net.penumbra.api.impl.command.PenumbraCommand"
     ],
     "client": [
       "net.penumbra.api.impl.client.attachment.AttachmentDebugScreenEntries",

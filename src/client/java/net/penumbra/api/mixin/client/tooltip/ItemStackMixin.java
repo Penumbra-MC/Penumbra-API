@@ -54,7 +54,10 @@ public abstract class ItemStackMixin {
 
     @WrapMethod(method = "addDetailsToTooltip")
     private void PenumbraApi$collectDetailLines(Item.TooltipContext context, TooltipDisplay display, @Nullable Player player, TooltipFlag flag, Consumer<Component> builder, Operation<Void> original) {
-        TooltipLinesImpl.collectLines(builder, tooltip -> original.call(context, display, player, flag, tooltip));
+        ItemStack stack = (ItemStack) (Object) this;
+        TooltipDisplay shownDisplay = TooltipLinesImpl.hideLines(stack, display);
+
+        TooltipLinesImpl.collectLines(builder, tooltip -> original.call(context, shownDisplay, player, flag, tooltip));
     }
 
     @Inject(method = "addDetailsToTooltip", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/Item;appendHoverText(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/Item$TooltipContext;Lnet/minecraft/world/item/component/TooltipDisplay;Ljava/util/function/Consumer;Lnet/minecraft/world/item/TooltipFlag;)V", shift = At.Shift.AFTER))

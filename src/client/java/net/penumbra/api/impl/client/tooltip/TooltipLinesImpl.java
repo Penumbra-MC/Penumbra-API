@@ -6,6 +6,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.component.TooltipDisplay;
 import net.penumbra.api.client.tooltip.TooltipLines;
 import net.penumbra.api.client.tooltip.TooltipPosition;
 
@@ -21,9 +22,26 @@ import java.util.function.Consumer;
 public class TooltipLinesImpl {
 
     private static final Map<TooltipPosition, List<TooltipLines.Append>> LISTENERS = new ConcurrentHashMap<>();
+    private static final List<HiddenTooltipLines> HIDDEN_LINES = new CopyOnWriteArrayList<>();
 
     public static void register(TooltipPosition position, TooltipLines.Append listener) {
         LISTENERS.computeIfAbsent(position, key -> new CopyOnWriteArrayList<>()).add(listener);
+    }
+
+    public static void hide(HiddenTooltipLines hidden) {
+        HIDDEN_LINES.add(hidden);
+    }
+
+    public static TooltipDisplay hideLines(ItemStack stack, TooltipDisplay original) {
+        TooltipDisplay display = original;
+
+        for (HiddenTooltipLines hidden : HIDDEN_LINES) {
+            if (hidden.condition().test(stack)) {
+                display = display.withHidden(hidden.type(), true);
+            }
+        }
+
+        return display;
     }
 
     public static Optional<List<Component>> getLines(Consumer<Component> builder) {

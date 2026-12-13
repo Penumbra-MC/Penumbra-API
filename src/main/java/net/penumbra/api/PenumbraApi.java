@@ -10,6 +10,9 @@ public class PenumbraApi implements ModInitializer {
     public static final String MOD_ID = "penumbra-api";
     public static final Logger LOGGER = LogManager.getLogger();
 
+    // todo: move to config
+    public static final boolean ENABLE_STRUCTURE_MUSIC_FADING = true;
+
     public static Identifier id(String path) {
         return Identifier.fromNamespaceAndPath(MOD_ID, path);
     }

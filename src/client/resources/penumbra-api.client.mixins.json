@@ -6,6 +6,8 @@
         "hud.ClientPacketListenerMixin",
         "hud.GuiMixin",
         "light.EntityRendererMixin",
+        "music.MinecraftMixin",
+        "music.MusicManagerMixin",
         "sound.AbstractSoundInstanceMixin"
     ],
     "injectors": {

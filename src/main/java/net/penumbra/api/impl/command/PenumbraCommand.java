@@ -7,6 +7,7 @@ import net.minecraft.commands.Commands;
 import net.minecraft.server.permissions.PermissionLevel;
 import net.penumbra.api.PenumbraApi;
 import net.penumbra.api.command.CommandUtil;
+import net.penumbra.api.impl.music.SkipSongCommand;
 
 public class PenumbraCommand implements ModInitializer {
 
@@ -20,6 +21,7 @@ public class PenumbraCommand implements ModInitializer {
     public void onInitialize() {
         CommandRegistrationCallback.EVENT.register((dispatcher, _, _) -> dispatcher.register(
                 Commands.literal("penumbra").requires(PermissionPredicates.require(PenumbraApi.id("command"), PermissionLevel.GAMEMASTERS))
+                        .then(SkipSongCommand.builder())
         ));
     }
 }

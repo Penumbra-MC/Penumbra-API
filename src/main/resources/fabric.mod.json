@@ -24,11 +24,13 @@
   "entrypoints": {
     "main": [
       "net.penumbra.api.PenumbraApi",
-      "net.penumbra.api.impl.command.PenumbraCommand"
+      "net.penumbra.api.impl.command.PenumbraCommand",
+      "net.penumbra.api.impl.music.StructureMusicManager"
     ],
     "client": [
       "net.penumbra.api.impl.client.attachment.AttachmentDebugScreenEntries",
-      "net.penumbra.api.impl.client.hud.TickingHudElementsImpl"
+      "net.penumbra.api.impl.client.hud.TickingHudElementsImpl",
+      "net.penumbra.api.impl.client.music.ClientsideStructureMusicManager"
     ]
   },
   "mixins": [

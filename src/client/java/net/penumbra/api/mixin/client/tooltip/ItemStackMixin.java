@@ -3,10 +3,12 @@ package net.penumbra.api.mixin.client.tooltip;
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.core.Holder;
+import net.minecraft.core.component.DataComponentType;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
@@ -64,6 +66,16 @@ public abstract class ItemStackMixin {
     private void PenumbraApi$appendAfterHoverText(Item.TooltipContext context, TooltipDisplay display, @Nullable Player player, TooltipFlag flag, Consumer<Component> builder, CallbackInfo info) {
         ItemStack stack = (ItemStack) (Object) this;
         TooltipLinesImpl.appendDetailLines(TooltipPosition.AFTER_HOVER_TEXT, stack, context, flag, builder);
+    }
+
+    @WrapOperation(method = "addDetailsToTooltip", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/ItemStack;addToTooltip(Lnet/minecraft/core/component/DataComponentType;Lnet/minecraft/world/item/Item$TooltipContext;Lnet/minecraft/world/item/component/TooltipDisplay;Ljava/util/function/Consumer;Lnet/minecraft/world/item/TooltipFlag;)V"))
+    private void PenumbraApi$appendAroundComponent(ItemStack stack, DataComponentType<?> type, Item.TooltipContext context, TooltipDisplay display, Consumer<Component> builder, TooltipFlag flag, Operation<Void> original) {
+        TooltipLinesImpl.appendAroundComponent(type, stack, context, flag, builder, tooltip -> original.call(stack, type, context, display, tooltip, flag));
+    }
+
+    @WrapOperation(method = "addDetailsToTooltip", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/ItemStack;addUnitComponentToTooltip(Lnet/minecraft/core/component/DataComponentType;Lnet/minecraft/network/chat/Component;Lnet/minecraft/world/item/component/TooltipDisplay;Ljava/util/function/Consumer;)V"))
+    private void PenumbraApi$appendAroundUnitComponent(ItemStack stack, DataComponentType<?> type, Component line, TooltipDisplay display, Consumer<Component> builder, Operation<Void> original, @Local(argsOnly = true) Item.TooltipContext context, @Local(argsOnly = true) TooltipFlag flag) {
+        TooltipLinesImpl.appendAroundComponent(type, stack, context, flag, builder, tooltip -> original.call(stack, type, line, display, tooltip));
     }
 
     @Inject(method = "addDetailsToTooltip", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/TooltipFlag;isAdvanced()Z"))

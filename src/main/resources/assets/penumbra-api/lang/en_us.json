@@ -1,3 +1,4 @@
 {
-    "commands.penumbra-api.skip_song.success": "Skipped current playing track"
+    "commands.penumbra-api.skip_song.success": "Skipped current playing track",
+    "tooltip.penumbra-api.press_shift": "Press Shift for information..."
 }
